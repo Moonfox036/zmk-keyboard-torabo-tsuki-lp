@@ -16,7 +16,6 @@
         x-codes = <INPUT_REL_X>;
 		y-codes = <INPUT_REL_Y>;
 		xy-to-scroll-enabled;
-		x-invert;
 		y-invert;
 		active-layers = <0x00000020>; /* layer5 (scroll layer) only */
 };
