@@ -385,7 +385,7 @@
 };
 
 &{/keymap/number_layer3} {
-    sensor-bindings = <&hires_dial_encoder C_VOL_UP C_VOL_DN>;
+    sensor-bindings = <&hires_dial_encoder C_VOL_DN C_VOL_UP>;
 };
 
 &{/keymap/mouse_layer4} {
