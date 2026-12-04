@@ -199,6 +199,8 @@
         mouse_l {
             bindings = <&mkp LCLK>;
             key-positions = <33 34>;
+            /* 診断用：このコンボだけ判定窓を2000msに拡大（テスト後に削除） */
+            timeout-ms = <2000>;
         };
 
         mouse_r {
@@ -345,15 +347,15 @@
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &{/keymap/main_layer0} {
-    sensor-bindings = <&hires_dial_scroll 1 1>;
+    sensor-bindings = <&hires_dial_scroll 32 1>;
 };
 
 &{/keymap/symbol_layer1} {
-    sensor-bindings = <&hires_dial_scroll 1 1>;
+    sensor-bindings = <&hires_dial_scroll 32 1>;
 };
 
 &{/keymap/func_sc_layer2} {
-    sensor-bindings = <&hires_dial_hscroll 1 1>;
+    sensor-bindings = <&hires_dial_hscroll 32 1>;
 };
 
 &{/keymap/number_layer3} {
@@ -361,15 +363,15 @@
 };
 
 &{/keymap/mouse_layer4} {
-    sensor-bindings = <&hires_dial_scroll 1 1>;
+    sensor-bindings = <&hires_dial_scroll 32 1>;
 };
 
 &{/keymap/scroll_layer5} {
-    sensor-bindings = <&hires_dial_scroll 1 1>;
+    sensor-bindings = <&hires_dial_scroll 32 1>;
 };
 
 &{/keymap/ble_layer6} {
-    sensor-bindings = <&hires_dial_scroll 1 1>;
+    sensor-bindings = <&hires_dial_scroll 32 1>;
 };
 
 #endif
