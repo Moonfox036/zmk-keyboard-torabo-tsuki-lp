@@ -175,6 +175,21 @@
 
             label = "HENKAN";
         };
+
+        alt_tab: alt_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_press>,
+                <&kp LALT>,
+                <&macro_tap>,
+                <&kp TAB>,
+                <&macro_pause_for_release>,
+                <&macro_release>,
+                <&kp LALT>;
+
+            label = "ALT_TAB";
+        };
     };
 
     /* 静的コンボ（moNa2 の runtime_combo_defaults 8スロットを XS 番号に置き換え） */
