@@ -1,10 +1,11 @@
 /* torabo-tsuki LP (XS・V2) キーマップ — moNa2 現行キーマップからの移植（下書き）
    生成： generate-mona2-port-keymap.py（moNa2.keymap + 位置シートから機械生成・数え直し済み）
-   ※ mona2-port パッケージ側の変更（この1点だけ。下書きファイル自体は無変更）：
+   ※ mona2-port パッケージ側の変更（下書きとの差分はこの #if ガードのみ）：
      各レイヤーの押し込み（67番目）のバインディングを、公式キーマップと同じ
      #if（4方向スイッチ）/#elif（ダイヤル）ガードで包んだ。ダイヤル無効の
      ビルドは66位置しかないので、無条件に67個書くと余分になるため（詳細は
      README-mona2-port.md の「パッケージ側で直した点」）。
+     コンボ display-name と layer_7/8/9 の削除は下書き・生成スクリプトにも反映済み。
    状態：ビルド未確認の下書き。動いているブランチの keymap.keymap は触っていない。
    むーんのタイミングで別ブランチでビルド確認してから使うこと。実機＋DYA Studio での答え合わせもまだ。
    決めごと（2026-11-29〜30）：7レイヤー、42入力、SW63=Tab・SW66=DEL・ESC=ダイヤル押し込み、
@@ -12,8 +13,10 @@
    位置番号は L 基準 0〜66（position_map_s_1 ダイヤル版と突き合わせ済み）。
    SW28ソケット(44)・ボール下敷き(61・62)は &none、XS に無い L 専用枠は L0=&none／L1〜6=&trans。
    公式デフォルトにあった bt_clear コンボ（28+29・レイヤー2）は moNa2 の対照表に無いので入れていない。
-   未確認：&studio_unlock が torabo v0.3+DYA ブランチで使えるか。使えなければ ble レイヤーの該当キーを &none に。
+   &studio_unlock は v0.3-branch+dya の実ソースで定義ありと確認済み（2026-12-04、behaviors.dtsi が studio_unlock.dtsi を include）。
    コンボの timeout-ms は ZMK 既定のまま（指定なし）。押し心地が合わなければ後で調整。
+   2026-12-04 初回ビルド失敗を受けた修正：コンボの display-name を全削除（このブランチの zmk,combos バインディングに無いため devicetree エラー）、
+   layer_7/8/9（status="reserved"）を削除（このブランチでは実績なし・実績のある dial-redo と同じ7レイヤー構成に統一）。
 */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -181,49 +184,41 @@
         esc {
             bindings = <&kp ESC>;
             key-positions = <58 59>;
-            display-name = "ESC";
         };
 
         tab {
             bindings = <&kp TAB>;
             key-positions = <26 27>;
-            display-name = "Tab";
         };
 
         shift_tab {
             bindings = <&kp LS(TAB)>;
             key-positions = <27 28>;
-            display-name = "Shift + Tab";
         };
 
         mouse_l {
             bindings = <&mkp LCLK>;
             key-positions = <33 34>;
-            display-name = "Mouse-L";
         };
 
         mouse_r {
             bindings = <&mkp RCLK>;
             key-positions = <34 35>;
-            display-name = "Mouse-R";
         };
 
         l_alt_up_arrow {
             bindings = <&kp LA(UP_ARROW)>;
             key-positions = <20 19>;
-            display-name = "L-Alt + UP-Arrow";
         };
 
         l_alt_l_arrow {
             bindings = <&kp LA(LEFT_ARROW)>;
             key-positions = <47 48>;
-            display-name = "L-Alt + L-Arrow";
         };
 
         mouse_m {
             bindings = <&mkp MCLK>;
             key-positions = <33 35>;
-            display-name = "Mouse-M";
         };
 
     };
@@ -343,11 +338,8 @@
             >;
         };
 
-        layer_7 { status = "reserved"; };
 
-        layer_8 { status = "reserved"; };
 
-        layer_9 { status = "reserved"; };
     };
 };
 
