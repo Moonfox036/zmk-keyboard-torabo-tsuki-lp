@@ -184,43 +184,57 @@
         esc {
             bindings = <&kp ESC>;
             key-positions = <58 59>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         tab {
             bindings = <&kp TAB>;
             key-positions = <26 27>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         shift_tab {
             bindings = <&kp LS(TAB)>;
             key-positions = <27 28>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         mouse_l {
             bindings = <&mkp LCLK>;
             key-positions = <33 34>;
-            /* 診断用：このコンボだけ判定窓を2000msに拡大（テスト後に削除） */
-            timeout-ms = <2000>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         mouse_r {
             bindings = <&mkp RCLK>;
             key-positions = <34 35>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         l_alt_up_arrow {
             bindings = <&kp LA(UP_ARROW)>;
             key-positions = <20 19>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         l_alt_l_arrow {
             bindings = <&kp LA(LEFT_ARROW)>;
             key-positions = <47 48>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
         mouse_m {
             bindings = <&mkp MCLK>;
             key-positions = <33 35>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <125>;
         };
 
     };
