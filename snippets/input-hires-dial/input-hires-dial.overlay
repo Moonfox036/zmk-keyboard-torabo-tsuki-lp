@@ -72,7 +72,7 @@
         status = "okay";
         compatible = "sekigon,hires-dial";
         reg = <0x75>;
-        res-cpi = <900>;
+        res-cpi = <700>;
         counts-per-revolution = <1275>;
         invert;
         motion-read-interval-ms = <8>;
