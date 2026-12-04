@@ -6,15 +6,14 @@
      ビルドは66位置しかないので、無条件に67個書くと余分になるため（詳細は
      README-mona2-port.md の「パッケージ側で直した点」）。
      コンボ display-name と layer_7/8/9 の削除は下書き・生成スクリプトにも反映済み。
-   状態：ビルド未確認の下書き。動いているブランチの keymap.keymap は触っていない。
-   むーんのタイミングで別ブランチでビルド確認してから使うこと。実機＋DYA Studio での答え合わせもまだ。
+   状態：ビルド成功済み（2026-12-04）。最新の moNa2（2026-12-01 時点のリポジトリ）に再同期済み。
    決めごと（2026-11-29〜30）：7レイヤー、42入力、SW63=Tab・SW66=DEL・ESC=ダイヤル押し込み、
    コンボは静的書き込み、ダイヤル音量は C_VOL_DN C_VOL_UP（CW=Vol-、CCW=Vol+）、レイヤー1の10倍スクロールなし。
    位置番号は L 基準 0〜66（position_map_s_1 ダイヤル版と突き合わせ済み）。
    SW28ソケット(44)・ボール下敷き(61・62)は &none、XS に無い L 専用枠は L0=&none／L1〜6=&trans。
    公式デフォルトにあった bt_clear コンボ（28+29・レイヤー2）は moNa2 の対照表に無いので入れていない。
    &studio_unlock は v0.3-branch+dya の実ソースで定義ありと確認済み（2026-12-04、behaviors.dtsi が studio_unlock.dtsi を include）。
-   コンボの timeout-ms は ZMK 既定のまま（指定なし）。押し心地が合わなければ後で調整。
+   コンボは timeout-ms = <100> / require-prior-idle-ms = <125>（2026-12-04 の診断で確定）。
    2026-12-04 初回ビルド失敗を受けた修正：コンボの display-name を全削除（このブランチの zmk,combos バインディングに無いため devicetree エラー）、
    layer_7/8/9（status="reserved"）を削除（このブランチでは実績なし・実績のある dial-redo と同じ7レイヤー構成に統一）。
 */
@@ -278,7 +277,7 @@
             bindings = <
   &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
   &trans              &none               &kp RBKT            &kp NON_US_HASH     &none               &none               &kp INT3            &kp LS(NUMBER_7)    &kp LS(NUMBER_8)    &kp LS(NUMBER_9)    &kp EQUAL           &trans
-  &trans              &kp LA(TAB)         &kp LEFT_ALT        &kp SEMI            &kp SQT             &kp LS(LEFT_BRACKET)  &trans              &trans              &kp LEFT_BRACKET    &kp LS(NUMBER_4)    &kp LS(NUMBER_5)    &kp LS(NUMBER_6)    &kp LS(INT1)        &trans
+  &trans              &alt_tab            &kp LEFT_ALT        &kp SEMI            &kp SQT             &kp LS(LEFT_BRACKET)  &trans              &trans              &kp LEFT_BRACKET    &kp LS(NUMBER_4)    &kp LS(NUMBER_5)    &kp LS(NUMBER_6)    &kp LS(INT1)        &trans
   &trans              &kp LEFT_SHIFT      &none               &none               &none               &none               &trans              &trans              &kp LS(SLASH)       &kp LS(NUMBER_1)    &kp LS(NUMBER_2)    &kp LS(NUMBER_3)    &kp LS(INT3)        &trans
   &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &kp BACKSPACE       &trans              &trans              &kp LS(EQUAL)       &kp LALT            &trans
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
@@ -325,8 +324,8 @@
             display-name = "mouse_layer4";
             bindings = <
   &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &kp LGUI            &kp HOME            &kp UP_ARROW        &kp END             &kp LSHFT           &mkp MCLK           &kp PAGE_UP         &kp LG(D)           &kp PAGE_DOWN       &kp K_APP           &trans
-  &trans              &kp LCTRL           &kp LEFT_ARROW      &kp DOWN_ARROW      &kp RIGHT_ARROW     &mo 5               &trans              &trans              &mkp MCLK           &mkp LCLK           &kp UP_ARROW        &mkp RCLK           &mo 5               &trans
+  &trans              &kp LGUI            &kp HOME            &kp UP_ARROW        &kp END             &kp LSHFT           &kp LG(D)           &kp PAGE_UP         &mkp MCLK           &kp PAGE_DOWN       &kp K_APP           &trans
+  &trans              &kp LCTRL           &kp LEFT_ARROW      &kp DOWN_ARROW      &kp RIGHT_ARROW     &mo 5               &trans              &trans              &kp LALT            &mkp LCLK           &kp UP_ARROW        &mkp RCLK           &mo 5               &trans
   &trans              &kp LSHIFT          &none               &kp LG(P)           &kp LS(LG(S))       &kp LALT            &trans              &trans              &none               &kp LEFT_ARROW      &kp DOWN_ARROW      &kp RIGHT_ARROW     &kp RSHFT           &trans
   &trans              &kp LALT            &trans              &trans              &trans              &trans              &trans              &trans              &kp BACKSPACE       &trans              &trans              &trans              &kp RCTRL           &trans
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
@@ -368,8 +367,6 @@
 #endif
             >;
         };
-
-
 
     };
 };
