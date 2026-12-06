@@ -18,6 +18,8 @@
 		xy-to-scroll-enabled;
 		y-invert;
 		active-layers = <0x00000020>; /* layer5 (scroll layer) only */
+        scale-multiplier = <1>;
+        scale-divisor = <28>;
 };
 
 &size_s_transform {
