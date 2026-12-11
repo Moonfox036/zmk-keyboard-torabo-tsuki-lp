@@ -17,19 +17,24 @@
    2026-12-04 初回ビルド失敗を受けた修正：コンボの display-name を全削除（このブランチの zmk,combos バインディングに無いため devicetree エラー）、
    layer_7/8/9（status="reserved"）を削除（このブランチでは実績なし・実績のある dial-redo と同じ7レイヤー構成に統一）。
 */
+
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+
+#include <behaviors/hires_dial.dtsi>
+
+#endif
+
+/* マウスジェスチャー（torabo 側は &mg_set 0。moNa2 の &mg_set_0 とは別名） */
+
+#include <mouse-gesture-rpc.dtsi>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
-#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-#include <behaviors/hires_dial.dtsi>
-#endif
-/* マウスジェスチャー（torabo 側は &mg_set 0。moNa2 の &mg_set_0 とは別名） */
-#include <mouse-gesture-rpc.dtsi>
-
 /* hold-tap の感触（moNa2 の設定をそのまま移植） */
+
 &mt {
     flavor = "balanced";
     quick-tap-ms = <175>;
@@ -51,7 +56,9 @@
 };
 
 /* ZMK 側で 10 が定義済みなので警告回避のため一旦 undef */
+
 #undef ZMK_POINTING_DEFAULT_SCRL_VAL
+
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 
 / {
@@ -72,6 +79,7 @@
     };
 
     /* 静的マクロ（moNa2 の macros { } を定義のまま移植。DYA Studio では編集不可） */
+
     macros {
         to_layer_0: to_layer_0 {
             compatible = "zmk,behavior-macro-one-param";
@@ -192,6 +200,7 @@
     };
 
     /* 静的コンボ（moNa2 の runtime_combo_defaults 8スロットを XS 番号に置き換え） */
+
     combos {
         compatible = "zmk,combos";
 
@@ -263,145 +272,96 @@
         main_layer0 {
             display-name = "main_layer0";
             bindings = <
-  &none               &none               &none               &none               &none               &none               &none               &none               &none               &none               &none               &none
-  &none               &kp Q               &kp W               &kp E               &kp R               &kp T               &kp Y               &kp U               &kp I               &kp O               &lt 5 P             &none
-  &none               &kp A               &kp S               &kp D               &kp F               &kp G               &none               &none               &kp H               &kp J               &kp K               &kp L               &lt 4 MINUS         &none
-  &none               &mt LSHFT Z         &kp X               &kp C               &kp V               &kp B               &none               &kp TAB             &kp N               &kp M               &kp COMMA           &kp DOT             &mt RSHFT SLASH     &none
-  &none               &kp LCTRL           &kp LEFT_WIN        &kp LEFT_ALT        &lt 1 LANG2         &lt 4 SPACE         &lt 2 LANG1         &lt 3 ENTER         &kp BSPC            &none               &none               &kp DEL             &kp RCTRL           &none
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &lt 3 ESC
-#endif
+&none  &none        &none         &none         &none        &none                                  &none     &none  &none      &none    &none            &none
+&none  &lt 3 Q      &kp W         &kp E         &kp R        &kp T                                  &kp Y     &kp U  &kp I      &kp O    &lt 5 P          &none
+&none  &kp A        &kp S         &kp D         &kp F        &kp G        &none        &none        &kp H     &kp J  &kp K      &kp L    &lt 4 MINUS      &none
+&none  &mt LSHFT Z  &kp X         &kp C         &kp V        &kp B        &none        &kp TAB      &kp N     &kp M  &kp COMMA  &kp DOT  &mt RSHFT SLASH  &none
+&none  &kp LCTRL    &kp LEFT_WIN  &kp LEFT_ALT  &lt 1 LANG2  &lt 4 SPACE  &lt 2 LANG1  &lt 3 ENTER  &kp BSPC  &none  &none      &kp DEL  &kp RCTRL        &none
             >;
         };
 
         symbol_layer1 {
             display-name = "symbol_layer1";
             bindings = <
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &none               &kp RBKT            &kp NON_US_HASH     &none               &none               &kp INT3            &kp LS(NUMBER_7)    &kp LS(NUMBER_8)    &kp LS(NUMBER_9)    &kp EQUAL           &trans
-  &trans              &alt_tab            &kp LEFT_ALT        &kp SEMI            &kp SQT             &kp LS(LEFT_BRACKET)  &trans              &trans              &kp LEFT_BRACKET    &kp LS(NUMBER_4)    &kp LS(NUMBER_5)    &kp LS(NUMBER_6)    &kp LS(INT1)        &trans
-  &trans              &kp LEFT_SHIFT      &none               &none               &none               &none               &trans              &trans              &kp LS(SLASH)       &kp LS(NUMBER_1)    &kp LS(NUMBER_2)    &kp LS(NUMBER_3)    &kp LS(INT3)        &trans
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &kp BACKSPACE       &trans              &trans              &kp LS(EQUAL)       &kp LALT            &trans
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &trans
-#endif
+&trans  &trans          &trans        &trans           &trans   &trans                                &trans            &trans            &trans            &trans            &trans        &trans
+&trans  &none           &kp RBKT      &kp NON_US_HASH  &none    &none                                 &kp INT3          &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp EQUAL     &trans
+&trans  &alt_tab        &kp LEFT_ALT  &kp SEMI         &kp SQT  &kp LS(LEFT_BRACKET)  &trans  &trans  &kp LEFT_BRACKET  &kp LS(NUMBER_4)  &kp LS(NUMBER_5)  &kp LS(NUMBER_6)  &kp LS(INT1)  &trans
+&trans  &kp LEFT_SHIFT  &none         &none            &none    &none                 &trans  &trans  &kp LS(SLASH)     &kp LS(NUMBER_1)  &kp LS(NUMBER_2)  &kp LS(NUMBER_3)  &kp LS(INT3)  &trans
+&trans  &trans          &trans        &trans           &trans   &trans                &trans  &trans  &kp BACKSPACE     &trans            &trans            &kp LS(EQUAL)     &kp LALT      &trans
             >;
         };
 
         func_sc_layer2 {
             display-name = "func_sc_layer2";
             bindings = <
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &kp LEFT_GUI        &kp F7              &kp F8              &kp F9              &kp F10             &kp LC(Y)           &kp LC(H)           &kp LC(F)           &kp LC(S)           &kp LC(P)           &trans
-  &trans              &kp LALT            &kp F4              &kp F5              &kp F6              &kp F11             &trans              &trans              &kp LC(Z)           &kp LC(C)           &kp LC(V)           &kp LC(X)           &kp LC(S)           &trans
-  &trans              &kp LSHFT           &kp F1              &kp F2              &kp F3              &kp F12             &trans              &kp PAUSE_BREAK     &kp LC(A)           &kp LA(SEMI)        &kp LA(A)           &none               &kp LC(SPACE)       &trans
-  &trans              &kp LCTRL           &trans              &trans              &trans              &trans              &trans              &kp ESC             &kp DEL             &trans              &trans              &kp PRINTSCREEN     &kp ENTER           &trans
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &trans
-#endif
+&trans  &trans        &trans  &trans  &trans  &trans                            &trans     &trans        &trans     &trans           &trans         &trans
+&trans  &kp LEFT_GUI  &kp F7  &kp F8  &kp F9  &kp F10                           &kp LC(Y)  &kp LC(H)     &kp LC(F)  &kp LC(S)        &kp LC(P)      &trans
+&trans  &kp LALT      &kp F4  &kp F5  &kp F6  &kp F11  &trans  &trans           &kp LC(Z)  &kp LC(C)     &kp LC(V)  &kp LC(X)        &kp LC(S)      &trans
+&trans  &kp LSHFT     &kp F1  &kp F2  &kp F3  &kp F12  &trans  &kp PAUSE_BREAK  &kp LC(A)  &kp LA(SEMI)  &kp LA(A)  &none            &kp LC(SPACE)  &trans
+&trans  &kp LCTRL     &trans  &trans  &trans  &trans   &trans  &kp ESC          &kp DEL    &trans        &trans     &kp PRINTSCREEN  &kp ENTER      &trans
             >;
         };
 
         number_layer3 {
             display-name = "number_layer3";
             bindings = <
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &kp KP_NLCK         &trans              &trans              &trans              &trans              &kp SINGLE_QUOTE    &kp KP_N7           &kp KP_N8           &kp KP_N9           &kp KP_SLASH        &trans
-  &trans              &kp CAPSLOCK        &kp CAPSLOCK        &trans              &trans              &kp C_MUTE          &trans              &trans              &kp KP_N0           &kp KP_N4           &kp KP_N5           &kp KP_N6           &kp KP_MINUS        &trans
-  &trans              &kp LEFT_SHIFT      &trans              &trans              &trans              &trans              &trans              &kp KP_ASTERISK     &kp KP_DOT          &kp KP_N1           &kp KP_N2           &kp KP_N3           &kp KP_PLUS         &trans
-  &trans              &trans              &trans              &trans              &trans              &kp SPACE           &trans              &trans              &kp KP_N0           &trans              &trans              &none               &trans              &trans
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &trans
-#endif
+&trans  &trans          &trans        &trans  &trans  &trans                               &trans            &trans     &trans     &trans     &trans        &trans
+&trans  &kp KP_NLCK     &trans        &trans  &trans  &trans                               &kp SINGLE_QUOTE  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_SLASH  &trans
+&trans  &kp CAPSLOCK    &kp CAPSLOCK  &trans  &trans  &kp C_MUTE  &trans  &trans           &kp KP_N0         &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &trans
+&trans  &kp LEFT_SHIFT  &trans        &trans  &trans  &trans      &trans  &kp KP_ASTERISK  &kp KP_DOT        &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_PLUS   &trans
+&trans  &trans          &trans        &trans  &trans  &kp SPACE   &trans  &trans           &kp KP_N0         &trans     &trans     &none      &trans        &trans
             >;
         };
 
         mouse_layer4 {
             display-name = "mouse_layer4";
             bindings = <
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &kp LGUI            &kp HOME            &kp UP_ARROW        &kp END             &kp LSHFT           &kp LG(D)           &kp PAGE_UP         &mkp MCLK           &kp PAGE_DOWN       &kp K_APP           &trans
-  &trans              &kp LCTRL           &kp LEFT_ARROW      &kp DOWN_ARROW      &kp RIGHT_ARROW     &mo 5               &trans              &trans              &kp LALT            &mkp LCLK           &kp UP_ARROW        &mkp RCLK           &mo 5               &trans
-  &trans              &kp LSHIFT          &none               &kp LG(P)           &kp LS(LG(S))       &kp LALT            &trans              &trans              &none               &kp LEFT_ARROW      &kp DOWN_ARROW      &kp RIGHT_ARROW     &kp RSHFT           &trans
-  &trans              &kp LALT            &trans              &trans              &trans              &trans              &trans              &trans              &kp BACKSPACE       &trans              &trans              &trans              &kp RCTRL           &trans
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &kp LG(E)
-#endif
+&trans  &trans      &trans          &trans          &trans           &trans                     &trans         &trans          &trans          &trans           &trans     &trans
+&trans  &kp LGUI    &kp HOME        &kp UP_ARROW    &kp END          &kp LSHFT                  &kp LG(D)      &kp PAGE_UP     &mkp MCLK       &kp PAGE_DOWN    &kp K_APP  &trans
+&trans  &kp LCTRL   &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &mo 5      &trans  &trans  &kp LALT       &mkp LCLK       &kp UP_ARROW    &mkp RCLK        &mo 5      &trans
+&trans  &kp LSHIFT  &none           &kp LG(P)       &kp LS(LG(S))    &kp LALT   &trans  &trans  &none          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp RSHFT  &trans
+&trans  &kp LALT    &trans          &trans          &trans           &trans     &trans  &trans  &kp BACKSPACE  &trans          &trans          &trans           &kp RCTRL  &trans
             >;
         };
 
         scroll_layer5 {
             display-name = "scroll_layer5";
             bindings = <
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &mo 6               &trans              &trans
-  &trans              &mg_set 0           &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &mo 6               &trans              &trans
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &mo 6               &trans              &trans
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &trans
-#endif
+&trans  &trans     &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans     &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &mo 6   &trans  &trans
+&trans  &mg_set 0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 6   &trans  &trans
+&trans  &trans     &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 6   &trans  &trans
+&trans  &trans     &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         ble_layer6 {
             display-name = "ble_layer6";
             bindings = <
-  &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans
-  &trans              &bt BT_CLR          &none               &none               &none               &none               &BT0                &BT1                &BT2                &none               &none               &trans
-  &trans              &bt BT_CLR_ALL      &none               &BT4                &none               &none               &trans              &trans              &none               &BT3                &BT4                &none               &none               &trans
-  &trans              &none               &none               &BT1                &BT2                &BT3                &trans              &out OUT_TOG        &none               &none               &none               &none               &trans              &trans
-  &trans              &none               &none               &BT0                &none               &none               &none               &studio_unlock      &none               &trans              &trans              &bootloader         &none               &trans
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-            &none
-#endif
+&trans  &trans          &trans  &trans  &trans  &trans                          &trans  &trans  &trans  &trans       &trans  &trans
+&trans  &bt BT_CLR      &none   &none   &none   &none                           &BT0    &BT1    &BT2    &none        &none   &trans
+&trans  &bt BT_CLR_ALL  &none   &BT4    &none   &none   &trans  &trans          &none   &BT3    &BT4    &none        &none   &trans
+&trans  &none           &none   &BT1    &BT2    &BT3    &trans  &out OUT_TOG    &none   &none   &none   &none        &trans  &trans
+&trans  &none           &none   &BT0    &none   &none   &none   &studio_unlock  &none   &trans  &trans  &bootloader  &none   &trans
             >;
         };
-
     };
 };
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-&{/keymap/main_layer0} {
-    sensor-bindings = <&hires_dial_scroll 32 1>;
-};
 
-&{/keymap/symbol_layer1} {
-    sensor-bindings = <&hires_dial_scroll 32 1>;
-};
+&{/keymap/main_layer0} { sensor-bindings = <&hires_dial_scroll 32 1>; };
 
-&{/keymap/func_sc_layer2} {
-    sensor-bindings = <&hires_dial_hscroll 32 1>;
-};
+&{/keymap/symbol_layer1} { sensor-bindings = <&hires_dial_scroll 32 1>; };
 
-&{/keymap/number_layer3} {
-    sensor-bindings = <&hires_dial_encoder C_VOL_DN C_VOL_UP>;
-};
+&{/keymap/func_sc_layer2} { sensor-bindings = <&hires_dial_hscroll 32 1>; };
 
-&{/keymap/mouse_layer4} {
-    sensor-bindings = <&hires_dial_scroll 32 1>;
-};
+&{/keymap/number_layer3} { sensor-bindings = <&hires_dial_encoder C_VOL_DN C_VOL_UP>; };
 
-&{/keymap/scroll_layer5} {
-    sensor-bindings = <&hires_dial_scroll 32 1>;
-};
+&{/keymap/mouse_layer4} { sensor-bindings = <&hires_dial_scroll 32 1>; };
 
-&{/keymap/ble_layer6} {
-    sensor-bindings = <&hires_dial_scroll 32 1>;
-};
+&{/keymap/scroll_layer5} { sensor-bindings = <&hires_dial_scroll 32 1>; };
+
+&{/keymap/ble_layer6} { sensor-bindings = <&hires_dial_scroll 32 1>; };
 
 #endif
