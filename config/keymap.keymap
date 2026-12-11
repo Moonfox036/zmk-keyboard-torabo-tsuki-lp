@@ -221,6 +221,7 @@
             key-positions = <33 34>;
             timeout-ms = <100>;
             require-prior-idle-ms = <125>;
+            layers = <0 1 2 4 5 6>;
         };
 
         mouse_r {
@@ -228,6 +229,7 @@
             key-positions = <34 35>;
             timeout-ms = <100>;
             require-prior-idle-ms = <125>;
+            layers = <0 1 2 4 5 6>;
         };
 
         l_alt_up_arrow {
@@ -235,6 +237,7 @@
             key-positions = <20 19>;
             timeout-ms = <100>;
             require-prior-idle-ms = <125>;
+            layers = <0 1 2 4 5 6>;
         };
 
         l_alt_l_arrow {
@@ -242,6 +245,7 @@
             key-positions = <47 48>;
             timeout-ms = <100>;
             require-prior-idle-ms = <125>;
+            layers = <0 1 2 4 5 6>;
         };
 
         mouse_m {
@@ -249,8 +253,8 @@
             key-positions = <33 35>;
             timeout-ms = <100>;
             require-prior-idle-ms = <125>;
+            layers = <0 1 2 4 5 6>;
         };
-
     };
 
     keymap {
