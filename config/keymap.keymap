@@ -277,6 +277,11 @@
 &none  &kp A        &kp S         &kp D         &kp F        &kp G        &none        &none        &kp H     &kp J  &kp K      &kp L    &lt 4 MINUS      &none
 &none  &mt LSHFT Z  &kp X         &kp C         &kp V        &kp B        &none        &kp TAB      &kp N     &kp M  &kp COMMA  &kp DOT  &mt RSHFT SLASH  &none
 &none  &kp LCTRL    &kp LEFT_WIN  &kp LEFT_ALT  &lt 1 LANG2  &lt 4 SPACE  &lt 2 LANG1  &lt 3 ENTER  &kp BSPC  &none  &none      &kp DEL  &kp RCTRL        &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &lt 3 ESC
+#endif
             >;
         };
 
@@ -288,6 +293,11 @@
 &trans  &alt_tab        &kp LEFT_ALT  &kp SEMI         &kp SQT  &kp LS(LEFT_BRACKET)  &trans  &trans  &kp LEFT_BRACKET  &kp LS(NUMBER_4)  &kp LS(NUMBER_5)  &kp LS(NUMBER_6)  &kp LS(INT1)  &trans
 &trans  &kp LEFT_SHIFT  &none         &none            &none    &none                 &trans  &trans  &kp LS(SLASH)     &kp LS(NUMBER_1)  &kp LS(NUMBER_2)  &kp LS(NUMBER_3)  &kp LS(INT3)  &trans
 &trans  &trans          &trans        &trans           &trans   &trans                &trans  &trans  &kp BACKSPACE     &trans            &trans            &kp LS(EQUAL)     &kp LALT      &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &trans
+#endif
             >;
         };
 
@@ -299,6 +309,11 @@
 &trans  &kp LALT      &kp F4  &kp F5  &kp F6  &kp F11  &trans  &trans           &kp LC(Z)  &kp LC(C)     &kp LC(V)  &kp LC(X)        &kp LC(S)      &trans
 &trans  &kp LSHFT     &kp F1  &kp F2  &kp F3  &kp F12  &trans  &kp PAUSE_BREAK  &kp LC(A)  &kp LA(SEMI)  &kp LA(A)  &none            &kp LC(SPACE)  &trans
 &trans  &kp LCTRL     &trans  &trans  &trans  &trans   &trans  &kp ESC          &kp DEL    &trans        &trans     &kp PRINTSCREEN  &kp ENTER      &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &trans
+#endif
             >;
         };
 
@@ -310,6 +325,11 @@
 &trans  &kp CAPSLOCK    &kp CAPSLOCK  &trans  &trans  &kp C_MUTE  &trans  &trans           &kp KP_N0         &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &trans
 &trans  &kp LEFT_SHIFT  &trans        &trans  &trans  &trans      &trans  &kp KP_ASTERISK  &kp KP_DOT        &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_PLUS   &trans
 &trans  &trans          &trans        &trans  &trans  &kp SPACE   &trans  &trans           &kp KP_N0         &trans     &trans     &none      &trans        &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &trans
+#endif
             >;
         };
 
@@ -321,6 +341,11 @@
 &trans  &kp LCTRL   &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &mo 5      &trans  &trans  &kp LALT       &mkp LCLK       &kp UP_ARROW    &mkp RCLK        &mo 5      &trans
 &trans  &kp LSHIFT  &none           &kp LG(P)       &kp LS(LG(S))    &kp LALT   &trans  &trans  &none          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp RSHFT  &trans
 &trans  &kp LALT    &trans          &trans          &trans           &trans     &trans  &trans  &kp BACKSPACE  &trans          &trans          &trans           &kp RCTRL  &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &kp LG(E)
+#endif
             >;
         };
 
@@ -332,6 +357,11 @@
 &trans  &mg_set 0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 6   &trans  &trans
 &trans  &trans     &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 6   &trans  &trans
 &trans  &trans     &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &trans
+#endif
             >;
         };
 
@@ -343,6 +373,11 @@
 &trans  &bt BT_CLR_ALL  &none   &BT4    &none   &none   &trans  &trans          &none   &BT3    &BT4    &none        &none   &trans
 &trans  &none           &none   &BT1    &BT2    &BT3    &trans  &out OUT_TOG    &none   &none   &none   &none        &trans  &trans
 &trans  &none           &none   &BT0    &none   &none   &none   &studio_unlock  &none   &trans  &trans  &bootloader  &none   &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+            &none
+#endif
             >;
         };
     };
