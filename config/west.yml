@@ -18,6 +18,9 @@ manifest:
       url-base: https://github.com/kot149
     - name: shakushakupanda
       url-base: https://github.com/shakushakupanda
+    # アドバタイジング復帰モジュールを参照
+    - name: moonfox036
+      url-base: https://github.com/moonfox036
   projects:
     - name: zmk
       remote: cormoran
@@ -59,6 +62,10 @@ manifest:
       revision: suppress-cursor-while-active
     - name: zmk-module-mouse-gesture-rpc
       remote: shakushakupanda
+      revision: main
+    # アドバタイジング復帰モジュールを参照
+    - name: zmk-adv-recovery
+      remote: moonfox036
       revision: main
   self:
     path: config
