@@ -67,5 +67,9 @@ manifest:
     - name: zmk-adv-recovery
       remote: moonfox036
       revision: main
+    # ウォッチドッグを追加
+    - name: zmk-feature-watchdog
+      remote: cormoran
+      revision: main
   self:
     path: config
